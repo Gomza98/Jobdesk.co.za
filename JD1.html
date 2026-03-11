@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jobdesk – Find Jobs in South Africa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── CSS VARIABLES ─────────────────────────────────── */
+    :root {
+      --ink:       #0f1117;
+      --mid:       #4a4f5e;
+      --soft:      #9399a8;
+      --line:      #e8eaf0;
+      --bg:        #f5f6fa;
+      --white:     #ffffff;
+      --blue:      #2563eb;
+      --blue-lt:   #dbeafe;
+      --blue-dk:   #1d4ed8;
+      --green:     #16a34a;
+      --green-lt:  #dcfce7;
+      --amber:     #d97706;
+      --amber-lt:  #fef3c7;
+      --radius:    14px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,.08), 0 1px 4px rgba(0,0,0,.04);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,.12);
+    }
+
+    /* ─── RESET ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; font-family: inherit; }
+    input, select, textarea { font-family: inherit; font-size: 15px; }
+
+    /* ─── UTILITY ────────────────────────────────────────── */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .hidden { display: none !important; }
+
+    /* ─── HEADER / NAV ───────────────────────────────────── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 22px;
+      color: var(--ink); letter-spacing: -.5px;
+    }
+    .logo span { color: var(--blue); }
+    nav { display: flex; align-items: center; gap: 4px; }
+    nav a {
+      font-size: 14px; font-weight: 500; color: var(--mid);
+      padding: 8px 14px; border-radius: 8px;
+      transition: background .2s, color .2s;
+    }
+    nav a:hover, nav a.active { background: var(--blue-lt); color: var(--blue); }
+    .nav-cta {
+      background: var(--blue); color: var(--white) !important;
+      padding: 8px 18px !important; border-radius: 8px !important;
+      font-weight: 600 !important; font-size: 14px !important;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--blue-dk) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: .3s; }
+    .mobile-nav { display: none; flex-direction: column; gap: 4px; padding: 12px 24px 16px; border-top: 1px solid var(--line); }
+    .mobile-nav a { font-size: 15px; font-weight: 500; color: var(--mid); padding: 10px 14px; border-radius: 8px; }
+    .mobile-nav a:hover { background: var(--blue-lt); color: var(--blue); }
+    .mobile-nav.open { display: flex; }
+
+    /* ─── PAGE SECTIONS (show/hide) ─────────────────────── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, #0f1117 0%, #1a2340 60%, #1e3a5f 100%);
+      padding: 88px 24px 72px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(37,99,235,.35) 0%, transparent 70%);
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(37,99,235,.2); border: 1px solid rgba(37,99,235,.4);
+      color: #93c5fd; font-size: 12px; font-weight: 600;
+      letter-spacing: .6px; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 99px; margin-bottom: 24px;
+    }
+    .hero-badge::before { content: '●'; font-size: 8px; }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(32px, 5vw, 58px);
+      font-weight: 800; color: #fff;
+      line-height: 1.1; letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: normal; color: #60a5fa; }
+    .hero p {
+      color: #94a3b8; font-size: clamp(15px, 2vw, 18px);
+      max-width: 520px; margin: 0 auto 40px;
+    }
+
+    /* Search bar */
+    .search-bar {
+      display: flex; align-items: stretch;
+      background: #fff; border-radius: 14px;
+      box-shadow: 0 8px 40px rgba(0,0,0,.3);
+      max-width: 700px; margin: 0 auto;
+      overflow: hidden;
+    }
+    .search-bar input,
+    .search-bar select {
+      flex: 1; border: none; outline: none;
+      padding: 16px 20px; font-size: 15px;
+      color: var(--ink); background: transparent;
+    }
+    .search-bar select {
+      border-left: 1px solid var(--line);
+      max-width: 180px; color: var(--mid);
+    }
+    .search-bar button {
+      background: var(--blue); color: #fff;
+      border: none; padding: 16px 28px;
+      font-size: 15px; font-weight: 600;
+      white-space: nowrap;
+      transition: background .2s;
+    }
+    .search-bar button:hover { background: var(--blue-dk); }
+
+    /* ─── AD PLACEHOLDER ─────────────────────────────────── */
+    .ad-placeholder {
+      background: var(--white);
+      border: 2px dashed #d1d5db;
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      color: #9ca3af; font-size: 13px; font-weight: 500;
+      letter-spacing: .4px; text-transform: uppercase;
+      height: 90px; margin: 32px auto; max-width: 1160px;
+      padding: 0 24px;
+    }
+
+    /* ─── SECTION HEADINGS ───────────────────────────────── */
+    .section-head {
+      display: flex; align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 28px; flex-wrap: wrap; gap: 12px;
+    }
+    .section-head h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 700; letter-spacing: -.5px;
+    }
+    .section-head a { font-size: 14px; color: var(--blue); font-weight: 500; }
+    .section-head a:hover { text-decoration: underline; }
+    section.listings { padding: 60px 0; }
+
+    /* ─── CATEGORIES ─────────────────────────────────────── */
+    .categories-row {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 40px;
+    }
+    .cat-btn {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 99px; padding: 8px 18px;
+      font-size: 13px; font-weight: 600; color: var(--mid);
+      cursor: pointer; transition: all .2s;
+    }
+    .cat-btn .cat-icon { font-size: 15px; }
+    .cat-btn:hover, .cat-btn.active {
+      background: var(--blue); color: var(--white);
+      border-color: var(--blue);
+    }
+
+    /* ─── JOB GRID ───────────────────────────────────────── */
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    /* ─── JOB CARD ───────────────────────────────────────── */
+    .job-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 14px;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .job-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: #c7d7fa;
+    }
+    .card-top { display: flex; align-items: flex-start; gap: 14px; }
+    .company-logo {
+      width: 46px; height: 46px; border-radius: 10px;
+      background: var(--blue-lt);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 18px; color: var(--blue);
+      flex-shrink: 0;
+    }
+    .card-titles h3 { font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .card-titles p { font-size: 13px; color: var(--mid); margin-top: 2px; }
+    .card-meta {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 600; padding: 4px 10px;
+      border-radius: 99px; white-space: nowrap;
+    }
+    .tag-loc  { background: #f1f5f9; color: #475569; }
+    .tag-cat  { background: var(--blue-lt); color: var(--blue); }
+    .tag-feat { background: var(--amber-lt); color: var(--amber); }
+    .card-desc { font-size: 13px; color: var(--mid); line-height: 1.55; }
+    .apply-btn {
+      margin-top: auto;
+      background: var(--blue); color: #fff;
+      border: none; border-radius: 9px;
+      padding: 11px 20px; font-size: 14px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px;
+      width: 100%; justify-content: center;
+      transition: background .2s, transform .15s;
+    }
+    .apply-btn:hover { background: var(--blue-dk); transform: scale(1.02); }
+    .apply-btn svg { width: 14px; height: 14px; }
+
+    /* ─── FEATURED JOBS ──────────────────────────────────── */
+    .featured-section { background: var(--white); padding: 60px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+    .job-card.featured {
+      border: 2px solid #c7d7fa;
+      background: linear-gradient(135deg, #fff 0%, #f0f5ff 100%);
+    }
+    .job-card.featured .company-logo { background: var(--blue); color: #fff; }
+
+    /* ─── CATEGORY CARDS SECTION ─────────────────────────── */
+    .cat-section { padding: 60px 0; }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 16px;
+    }
+    .cat-card {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 28px 20px;
+      text-align: center; cursor: pointer;
+      transition: all .25s; box-shadow: var(--shadow-sm);
+    }
+    .cat-card:hover {
+      background: var(--blue); color: var(--white);
+      border-color: var(--blue); transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(37,99,235,.25);
+    }
+    .cat-card:hover .cat-card-count { color: rgba(255,255,255,.7); }
+    .cat-card-icon { font-size: 30px; margin-bottom: 10px; }
+    .cat-card-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .cat-card-count { font-size: 12px; color: var(--soft); }
+    .no-results { text-align: center; padding: 60px 24px; color: var(--soft); font-size: 16px; }
+
+    /* ─── POST A JOB SECTION ─────────────────────────────── */
+    .post-section { padding: 60px 0; }
+    .post-card {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 20px; padding: clamp(28px, 5vw, 56px);
+      box-shadow: var(--shadow-md); max-width: 680px; margin: 0 auto;
+    }
+    .post-card h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(22px, 3vw, 30px); font-weight: 800;
+      margin-bottom: 8px; letter-spacing: -.5px;
+    }
+    .post-card .intro {
+      color: var(--mid); margin-bottom: 32px; font-size: 15px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-full { grid-column: 1 / -1; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 1.5px solid var(--line); border-radius: 9px;
+      padding: 11px 14px; font-size: 14px; color: var(--ink);
+      background: var(--bg); transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+      background: #fff;
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .submit-btn {
+      width: 100%; background: var(--blue); color: #fff;
+      border: none; border-radius: 10px;
+      padding: 15px; font-size: 16px; font-weight: 700;
+      margin-top: 8px; transition: background .2s, transform .15s;
+    }
+    .submit-btn:hover { background: var(--blue-dk); transform: scale(1.01); }
+    .form-note { text-align: center; color: var(--soft); font-size: 13px; margin-top: 16px; }
+    .success-msg {
+      display: none;
+      background: var(--green-lt); border: 1px solid #86efac;
+      border-radius: 10px; padding: 16px 20px;
+      color: var(--green); font-weight: 600; text-align: center;
+      margin-top: 20px;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: var(--ink); color: #94a3b8;
+      padding: 48px 24px 32px;
+    }
+    .footer-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .footer-top {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; flex-wrap: wrap; gap: 24px;
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 20px; color: #fff;
+    }
+    .footer-logo span { color: var(--blue); }
+    .footer-tagline { font-size: 13px; margin-top: 4px; }
+    .footer-links { display: flex; gap: 24px; align-items: center; }
+    .footer-links a { font-size: 14px; color: #94a3b8; transition: color .2s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-divider { border: none; border-top: 1px solid #1e293b; }
+    .footer-bottom {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-copy { font-size: 13px; }
+    .footer-disclaimer { font-size: 12px; max-width: 520px; line-height: 1.6; color: #64748b; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .hamburger { display: flex; }
+      .hero { padding: 60px 20px 52px; }
+      .search-bar { flex-direction: column; border-radius: 14px; }
+      .search-bar input, .search-bar select { border: none; border-top: 1px solid var(--line); border-radius: 0; max-width: 100%; }
+      .search-bar input:first-child { border-top: none; }
+      .search-bar button { border-radius: 0 0 12px 12px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .footer-top { flex-direction: column; }
+      .footer-links { flex-wrap: wrap; gap: 16px; }
+      .footer-bottom { flex-direction: column; }
+      .jobs-grid, .featured-grid { grid-template-columns: 1fr; }
+      .cat-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════════════════ -->
+<header>
+  <div class="container nav-inner">
+    <a href="#" class="logo" onclick="showPage('home')">Job<span>desk</span>.co.za</a>
+    <nav>
+      <a href="#" class="active" onclick="showPage('home');setActive(this)">Home</a>
+      <a href="#" onclick="showPage('home');scrollTo('all-jobs');setActive(this)">Browse Jobs</a>
+      <a href="#" onclick="showPage('home');scrollTo('categories');setActive(this)">Categories</a>
+      <a href="#" class="nav-cta" onclick="showPage('post');setActive(this)">Post a Job</a>
+    </nav>
+    <button class="hamburger" id="hamburger" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#" onclick="showPage('home');closeMobile()">Home</a>
+    <a href="#" onclick="showPage('home');scrollTo('all-jobs');closeMobile()">Browse Jobs</a>
+    <a href="#" onclick="showPage('home');scrollTo('categories');closeMobile()">Categories</a>
+    <a href="#" onclick="showPage('post');closeMobile()">Post a Job</a>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🇿🇦 South Africa's Job Board</div>
+      <h1>Find Jobs in South Africa —<br><em>No Sign Up Required</em></h1>
+      <p>Browse curated opportunities from companies, government departments and recruiters.</p>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Job title, keyword, or company…" oninput="filterJobs()">
+        <select id="locationFilter" onchange="filterJobs()">
+          <option value="">All Locations</option>
+          <option>Johannesburg</option>
+          <option>Pretoria</option>
+          <option>Midrand</option>
+          <option>Sandton</option>
+          <option>Cape Town</option>
+          <option>Durban</option>
+        </select>
+        <button onclick="filterJobs()">Search Jobs</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AD -->
+  <div class="container">
+    <div class="ad-placeholder">[ Advertisement ]</div>
+  </div>
+
+  <!-- FEATURED JOBS -->
+  <div class="featured-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>⭐ Featured Opportunities</h2>
+        <a href="#" onclick="scrollTo('all-jobs')">View all jobs →</a>
+      </div>
+      <div class="featured-grid" id="featuredGrid">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORY PILLS + ALL JOBS -->
+  <section class="listings" id="all-jobs">
+    <div class="container">
+      <div class="section-head">
+        <h2>All Jobs</h2>
+        <span id="jobCount" style="font-size:14px;color:var(--soft)"></span>
+      </div>
+
+      <!-- Category filter pills -->
+      <div class="categories-row" id="catPills">
+        <button class="cat-btn active" data-cat="all" onclick="setCat('all',this)">All Categories</button>
+        <button class="cat-btn" data-cat="Government" onclick="setCat('Government',this)">🏛️ Government</button>
+        <button class="cat-btn" data-cat="Retail" onclick="setCat('Retail',this)">🛒 Retail</button>
+        <button class="cat-btn" data-cat="Driving" onclick="setCat('Driving',this)">🚛 Driving</button>
+        <button class="cat-btn" data-cat="Security" onclick="setCat('Security',this)">🔒 Security</button>
+        <button class="cat-btn" data-cat="Internship" onclick="setCat('Internship',this)">🎓 Internships</button>
+        <button class="cat-btn" data-cat="Learnership" onclick="setCat('Learnership',this)">📚 Learnerships</button>
+      </div>
+
+      <div class="jobs-grid" id="jobsGrid">
+        <!-- populated by JS -->
+      </div>
+      <div class="no-results hidden" id="noResults">No jobs found for your search. Try different keywords.</div>
+    </div>
+  </section>
+
+  <!-- AD -->
+  <div class="container">
+    <div class="ad-placeholder">[ Advertisement ]</div>
+  </div>
+
+  <!-- CATEGORIES SECTION -->
+  <section class="cat-section" id="categories">
+    <div class="container">
+      <div class="section-head"><h2>Browse by Category</h2></div>
+      <div class="cat-grid">
+        <div class="cat-card" onclick="setCatFromCard('Government')">
+          <div class="cat-card-icon">🏛️</div>
+          <div class="cat-card-name">Government Jobs</div>
+          <div class="cat-card-count" id="cnt-Government"></div>
+        </div>
+        <div class="cat-card" onclick="setCatFromCard('Retail')">
+          <div class="cat-card-icon">🛒</div>
+          <div class="cat-card-name">Retail Jobs</div>
+          <div class="cat-card-count" id="cnt-Retail"></div>
+        </div>
+        <div class="cat-card" onclick="setCatFromCard('Driving')">
+          <div class="cat-card-icon">🚛</div>
+          <div class="cat-card-name">Driving Jobs</div>
+          <div class="cat-card-count" id="cnt-Driving"></div>
+        </div>
+        <div class="cat-card" onclick="setCatFromCard('Security')">
+          <div class="cat-card-icon">🔒</div>
+          <div class="cat-card-name">Security Jobs</div>
+          <div class="cat-card-count" id="cnt-Security"></div>
+        </div>
+        <div class="cat-card" onclick="setCatFromCard('Internship')">
+          <div class="cat-card-icon">🎓</div>
+          <div class="cat-card-name">Internships</div>
+          <div class="cat-card-count" id="cnt-Internship"></div>
+        </div>
+        <div class="cat-card" onclick="setCatFromCard('Learnership')">
+          <div class="cat-card-icon">📚</div>
+          <div class="cat-card-name">Learnerships</div>
+          <div class="cat-card-count" id="cnt-Learnership"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AD -->
+  <div class="container">
+    <div class="ad-placeholder">[ Advertisement ]</div>
+  </div>
+
+</div><!-- end page-home -->
+
+<!-- ══════════════════════════════════════════════════════════
+     POST A JOB PAGE
+══════════════════════════════════════════════════════════ -->
+<div id="page-post" class="page">
+  <section class="post-section">
+    <div class="container">
+      <div class="post-card">
+        <h2>Post a Job on Jobdesk</h2>
+        <p class="intro">Submit your job opportunity and our team will review it before publishing.</p>
+
+        <form id="jobForm" onsubmit="handleSubmit(event)">
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="f-company">Company Name *</label>
+              <input type="text" id="f-company" name="company" required placeholder="e.g. Acme Corp">
+            </div>
+            <div class="form-group">
+              <label for="f-contact">Contact Person *</label>
+              <input type="text" id="f-contact" name="contact" required placeholder="e.g. Jane Dlamini">
+            </div>
+            <div class="form-group">
+              <label for="f-email">Contact Email *</label>
+              <input type="email" id="f-email" name="email" required placeholder="hr@company.co.za">
+            </div>
+            <div class="form-group">
+              <label for="f-title">Job Title *</label>
+              <input type="text" id="f-title" name="title" required placeholder="e.g. Sales Manager">
+            </div>
+            <div class="form-group">
+              <label for="f-location">Job Location *</label>
+              <input type="text" id="f-location" name="location" required placeholder="e.g. Cape Town">
+            </div>
+            <div class="form-group">
+              <label for="f-category">Job Category *</label>
+              <select id="f-category" name="category" required>
+                <option value="" disabled selected>Select category…</option>
+                <option>Government</option>
+                <option>Retail</option>
+                <option>Driving</option>
+                <option>Security</option>
+                <option>Internship</option>
+                <option>Learnership</option>
+                <option>Finance</option>
+                <option>Healthcare</option>
+                <option>IT & Technology</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group form-full">
+              <label for="f-desc">Job Description *</label>
+              <textarea id="f-desc" name="description" required placeholder="Describe the role, requirements, and responsibilities…"></textarea>
+            </div>
+            <div class="form-group form-full">
+              <label for="f-link">Application Link (URL) *</label>
+              <input type="url" id="f-link" name="applink" required placeholder="https://careers.yourcompany.co.za/apply">
+            </div>
+            <div class="form-group">
+              <label for="f-closing">Closing Date *</label>
+              <input type="date" id="f-closing" name="closing" required>
+            </div>
+
+          </div><!-- end form-grid -->
+
+          <button type="submit" class="submit-btn">Submit Job Listing</button>
+          <p class="form-note">Listings are typically reviewed and posted within 24 hours.</p>
+          <div class="success-msg" id="successMsg">
+            ✅ Your listing has been submitted! We'll review and publish it within 24 hours.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div><!-- end page-post -->
+
+<!-- ══════════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Job<span>desk</span></div>
+        <div class="footer-tagline">South Africa's free job aggregator.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('home');scrollTo('all-jobs')">Browse Jobs</a>
+        <a href="#" onclick="showPage('home');scrollTo('categories')">Categories</a>
+        <a href="#" onclick="showPage('post')">Post a Job</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Jobdesk.co.za — All rights reserved.</div>
+      <div class="footer-disclaimer">
+        Jobdesk is a job listing aggregator. We do not recruit or accept job applications.
+        Please apply through the official employer links provided.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════ -->
+<script>
+  /* ── DATA ─────────────────────────────────────────────── */
+  const jobs = [
+   
+
+
+   {
+      id: 1, featured: true,
+      title: "Retail Store Assistant",
+      company: "Pick n Pay",
+      location: "Johannesburg",
+      category: "Retail",
+      desc: "Assist customers on the shop floor, manage stock replenishment, and maintain a clean, organised retail environment.",
+      link: "https://www.pnp.co.za/pnpstorefront/pnp/en/careers"
+    },
+    {
+      id: 2, featured: true,
+      title: "Admin Clerk",
+      company: "Transnet",
+      location: "Pretoria",
+      category: "Government",
+      desc: "Provide administrative support including data capturing, filing, scheduling, and correspondence management.",
+      link: "https://www.transnet.net/careers"
+    },
+    {
+      id: 3, featured: false,
+      title: "Security Officer",
+      company: "Fidelity Services Group",
+      location: "Midrand",
+      category: "Security",
+      desc: "Patrol premises, monitor surveillance systems, and respond to security incidents in accordance with protocols.",
+      link: "https://www.fidelity-services.com/careers/"
+    },
+    {
+      id: 4, featured: false,
+      title: "Driver – Code 10/14",
+      company: "DHL Express",
+      location: "Johannesburg",
+      category: "Driving",
+      desc: "Deliver packages to clients across Gauteng. Valid PrDP and a clean driving record required.",
+      link: "https://careers.dhl.com/za"
+    },
+    {
+      id: 5, featured: true,
+      title: "Graduate Internship",
+      company: "Department of Labour",
+      location: "Pretoria",
+      category: "Internship",
+      desc: "12-month internship programme for recent graduates. Gain practical public sector experience.",
+      link: "https://www.labour.gov.za/internship"
+    },
+    {
+      id: 6, featured: false,
+      title: "Cashier",
+      company: "Dis-Chem Pharmacies",
+      location: "Sandton",
+      category: "Retail",
+      desc: "Process customer transactions accurately, maintain a tidy till area, and deliver exceptional customer service.",
+      link: "https://www.dischem.co.za/careers"
+    },
+    {
+      id: 7, featured: false,
+      title: "Data Capturing Learnership",
+      company: "SETA",
+      location: "Pretoria",
+      category: "Learnership",
+      desc: "Fully-funded 12-month learnership with stipend. No experience required. Must be 18–35 years old.",
+      link: "https://www.merseta.org.za/learnerships"
+    },
+    {
+      id: 8, featured: false,
+      title: "Warehouse Supervisor",
+      company: "Massmart",
+      location: "Johannesburg",
+      category: "Retail",
+      desc: "Oversee daily warehouse operations, manage a team of packers, and ensure inventory accuracy.",
+      link: "https://www.massmart.co.za/careers"
+    },
+    {
+      id: 9, featured: false,
+      title: "Traffic Control Officer",
+      company: "City of Johannesburg",
+      location: "Johannesburg",
+      category: "Government",
+      desc: "Manage traffic flow and enforce road regulations. PSIRA certification and valid driving licence required.",
+      link: "https://joburg.org.za/vacancies"
+    },
+	
+	{
+      id: 10, featured: false,
+      title: "Security Officer",
+      company: "Fedility Services Group",
+      location: "Cape Town",
+      category: "Security",
+      desc: "To manage and maintain quality within Fidelity Secure Drive. Maintain and resolve customer related issues. Present and defend Fidelity Secure Drive all fitment related issues where required. ",
+      link: "https://fidelityservicesgroup.simplify.hr/Vacancy/174551"
+    },
+	
+
+  ];
+
+  /* ── STATE ────────────────────────────────────────────── */
+  let activeCategory = "all";
+
+  /* ── INIT ─────────────────────────────────────────────── */
+  document.addEventListener("DOMContentLoaded", () => {
+    renderFeatured();
+    renderJobs();
+    renderCategoryCounts();
+  });
+
+  /* ── HELPERS ──────────────────────────────────────────── */
+  function initials(company) {
+    return company.split(/\s+/).map(w => w[0]).join("").slice(0,2).toUpperCase();
+  }
+
+  function buildCard(job, isFeatured = false) {
+    return `
+      <div class="job-card${isFeatured ? ' featured' : ''}">
+        <div class="card-top">
+          <div class="company-logo">${initials(job.company)}</div>
+          <div class="card-titles">
+            <h3>${job.title}</h3>
+            <p>${job.company}</p>
+          </div>
+        </div>
+        <div class="card-meta">
+          <span class="tag tag-loc">📍 ${job.location}</span>
+          <span class="tag tag-cat">${job.category}</span>
+          ${isFeatured ? '<span class="tag tag-feat">⭐ Featured</span>' : ''}
+        </div>
+        <p class="card-desc">${job.desc}</p>
+        <a class="apply-btn" href="${job.link}" target="_blank" rel="noopener">
+          Apply Now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </a>
+      </div>`;
+  }
+
+  function renderFeatured() {
+    const grid = document.getElementById("featuredGrid");
+    grid.innerHTML = jobs.filter(j => j.featured).map(j => buildCard(j, true)).join("");
+  }
+
+  function renderJobs() {
+    const keyword  = (document.getElementById("searchInput")?.value || "").toLowerCase();
+    const location = (document.getElementById("locationFilter")?.value || "").toLowerCase();
+    const grid     = document.getElementById("jobsGrid");
+    const noRes    = document.getElementById("noResults");
+    const countEl  = document.getElementById("jobCount");
+
+    const filtered = jobs.filter(j => {
+      const matchCat = activeCategory === "all" || j.category === activeCategory;
+      const matchKw  = !keyword  || j.title.toLowerCase().includes(keyword) || j.company.toLowerCase().includes(keyword) || j.desc.toLowerCase().includes(keyword);
+      const matchLoc = !location || j.location.toLowerCase().includes(location);
+      return matchCat && matchKw && matchLoc;
+    });
+
+    grid.innerHTML = filtered.map(j => buildCard(j)).join("");
+    noRes.classList.toggle("hidden", filtered.length > 0);
+    countEl.textContent = `${filtered.length} job${filtered.length !== 1 ? "s" : ""} found`;
+  }
+
+  function renderCategoryCounts() {
+    ["Government","Retail","Driving","Security","Internship","Learnership"].forEach(cat => {
+      const n = jobs.filter(j => j.category === cat).length;
+      const el = document.getElementById(`cnt-${cat}`);
+      if (el) el.textContent = `${n} listing${n !== 1 ? "s" : ""}`;
+    });
+  }
+
+  /* ── FILTER ───────────────────────────────────────────── */
+  function filterJobs() { renderJobs(); }
+
+  function setCat(cat, btn) {
+    activeCategory = cat;
+    document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    renderJobs();
+  }
+
+  function setCatFromCard(cat) {
+    activeCategory = cat;
+    document.querySelectorAll(".cat-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.cat === cat);
+    });
+    renderJobs();
+    scrollTo("all-jobs");
+  }
+
+  /* ── NAVIGATION ───────────────────────────────────────── */
+  function showPage(page) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(`page-${page}`).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function scrollTo(id) {
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  }
+
+  function setActive(el) {
+    document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+    el.classList.add("active");
+  }
+
+  /* ── MOBILE MENU ──────────────────────────────────────── */
+  function toggleMobile() {
+    document.getElementById("mobileNav").classList.toggle("open");
+  }
+  function closeMobile() {
+    document.getElementById("mobileNav").classList.remove("open");
+  }
+
+  /* ── FORM SUBMIT ──────────────────────────────────────── */
+  function handleSubmit(e) {
+    e.preventDefault();
+    const f = e.target;
+    const body = `
+New Job Submission – Jobdesk.co.za
+====================================
+Company Name    : ${f.company.value}
+Contact Person  : ${f.contact.value}
+Contact Email   : ${f.email.value}
+Job Title       : ${f.title.value}
+Location        : ${f.location.value}
+Category        : ${f.category.value}
+Closing Date    : ${f.closing.value}
+Application Link: ${f.applink.value}
+
+Job Description:
+${f.description.value}
+    `.trim();
+
+    const subject = encodeURIComponent("New Job Submission – Jobdesk");
+    const bodyEnc = encodeURIComponent(body);
+    // Open mailto silently
+    const link = document.createElement("a");
+    link.href = `mailto:jobs@jobdesk.co.za?subject=${subject}&body=${bodyEnc}`;
+    link.click();
+
+    // Show success message
+    document.getElementById("successMsg").style.display = "block";
+    f.reset();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+</script>
+</body>
+</html>
